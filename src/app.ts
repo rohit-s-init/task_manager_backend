@@ -10,7 +10,7 @@ app.use(cors());
 app.use(express.json());
 dotenv.config();
 
-app.use("/tasks",router)
+app.use("/tasks", router)
 pool.query("SELECT 1")
   .then(() => {
     console.log("DB connected");
@@ -19,6 +19,10 @@ pool.query("SELECT 1")
     console.log("DB connection failed", e);
   });
 const PORT = 5000;
+
+app.get("/", (req, res) => {
+  res.send("Hello World from the task manager");
+})
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
